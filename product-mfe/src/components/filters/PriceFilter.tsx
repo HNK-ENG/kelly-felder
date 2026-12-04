@@ -72,7 +72,6 @@ function PriceRangeControl({
   value,
   onChange,
 }: PriceRangeControlProps) {
-  
   const applied = clampPriceRange(value ?? bounds, bounds)
 
   const [draft, setDraft] = useState(applied)

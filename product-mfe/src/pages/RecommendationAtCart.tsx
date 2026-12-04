@@ -14,7 +14,6 @@ export default function RecommendationAtCart() {
 }
 
 function CartRecommendations({ productIds }: { productIds: string[] }) {
-
   const fetchCartProducts = useCallback(
     (signal: AbortSignal) => fetchProductsByIds(productIds, signal),
     [productIds],

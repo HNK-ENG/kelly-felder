@@ -17,6 +17,7 @@
     "preview:user": "npm --prefix user-mfe run preview",
     "typecheck:all": "npm --prefix shell run typecheck && npm --prefix product-mfe run typecheck && npm --prefix cart-mfe run typecheck && npm --prefix user-mfe run typecheck",
     "lint:all": "npm --prefix shell run lint && npm --prefix product-mfe run lint && npm --prefix cart-mfe run lint && npm --prefix user-mfe run lint",
-    "format:check:all": "npm --prefix shell run format:check && npm --prefix product-mfe run format:check && npm --prefix cart-mfe run format:check && npm --prefix user-mfe run format:check"
+    "format:check:all": "npm --prefix shell run format:check && npm --prefix product-mfe run format:check && npm --prefix cart-mfe run format:check && npm --prefix user-mfe run format:check",
+    "format:write:all": "npm --prefix shell run format && npm --prefix product-mfe run format && npm --prefix cart-mfe run format && npm --prefix user-mfe run format"
   }
 }

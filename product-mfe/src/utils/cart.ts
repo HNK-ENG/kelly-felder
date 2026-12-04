@@ -44,7 +44,6 @@ export function guestCartQuantity(productId: string): number {
   )
 }
 
-
 export function addToGuestCart(productId: string): number {
   const entries = readGuestCart()
   const next = entries.some((entry) => entry.productId === productId)
@@ -61,7 +60,6 @@ export function addToGuestCart(productId: string): number {
   }
   return guestCartQuantity(productId)
 }
-
 
 export function dispatchCartChanged(detail: CartChangedDetail) {
   window.dispatchEvent(

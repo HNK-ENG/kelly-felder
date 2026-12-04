@@ -7,7 +7,6 @@ export type AsyncResult<T> =
 
 type Settled<T> = { key: string; result: AsyncResult<T> }
 
-
 export function useAsync<T>(
   key: string,
   load: (key: string, signal: AbortSignal) => Promise<T>,

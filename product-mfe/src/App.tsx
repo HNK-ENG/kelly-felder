@@ -24,7 +24,7 @@ function App({ page }: AppProps) {
   return (
     <Routes>
       <Route path="/" element={<LandingPage />} />
-      
+
       <Route path={PRODUCTS_LISTING_ROUTE} element={<ProductsPage />} />
       <Route path={FAV_PRODUCTS_LISTING_ROUTE} element={<FavoritesPage />} />
       <Route

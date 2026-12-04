@@ -11,4 +11,3 @@ export const CHECKOUT_SUCCESS_ROUTE = `${CART_PATH}/checkout/success`
 
 export const CHECKOUT_LOGIN_ROUTE = `${CART_PATH}/checkout/login`
 export const CHECKOUT_REGISTER_ROUTE = `${CART_PATH}/checkout/register`
-

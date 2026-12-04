@@ -23,7 +23,7 @@ type QueryParams = Record<string, string | number | undefined>
 type RequestOptions = {
   params?: QueryParams
   signal?: AbortSignal
-  authToken?: string 
+  authToken?: string
 }
 
 async function request(

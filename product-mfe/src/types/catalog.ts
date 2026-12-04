@@ -32,7 +32,7 @@ export type ProductSort = {
 
 export type ProductPage = {
   products: ProductSummary[]
-  currentPage: number 
+  currentPage: number
   totalPages: number
   totalProducts: number
 }

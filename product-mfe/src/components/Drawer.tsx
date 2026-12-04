@@ -6,9 +6,8 @@ type DrawerProps = {
   onClose: () => void
   title: string
   children: ReactNode
-  footer?: ReactNode 
+  footer?: ReactNode
 }
-
 
 export default function Drawer({
   open,

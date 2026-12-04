@@ -1,7 +1,6 @@
 import { apiGet, apiPost } from './client'
 import type { CartEntry } from '../types/cart'
 
-
 export async function fetchAccountCart(
   token: string,
   signal?: AbortSignal,

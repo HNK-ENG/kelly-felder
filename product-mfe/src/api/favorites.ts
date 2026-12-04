@@ -2,7 +2,6 @@ import { apiDelete, apiGet, apiPost } from './client'
 import { toProductSummary, type ProductListDto } from './products'
 import type { ProductSummary } from '../types/catalog'
 
-
 export async function fetchAccountFavorites(
   token: string,
   signal?: AbortSignal,

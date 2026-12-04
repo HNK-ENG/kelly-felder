@@ -4,10 +4,9 @@ import { Search, X } from 'lucide-react'
 const DEBOUNCE_MS = 400
 
 type SearchFieldProps = {
-  value: string 
+  value: string
   onSearch: (search: string) => void
 }
-
 
 export default function SearchField({ value, onSearch }: SearchFieldProps) {
   const inputId = useId()
@@ -34,7 +33,6 @@ export default function SearchField({ value, onSearch }: SearchFieldProps) {
     return () => clearTimeout(timer)
   }, [draft, sent, onSearch])
 
-
   const inputRef = useRef<HTMLInputElement | null>(null)
   const focusOnMount = useRef(false)
   const attachInput = (input: HTMLInputElement | null) => {
@@ -57,7 +55,7 @@ export default function SearchField({ value, onSearch }: SearchFieldProps) {
       setSent(search)
       onSearch(search)
     }
-    inputRef.current?.blur() 
+    inputRef.current?.blur()
   }
 
   const clear = () => {

@@ -9,13 +9,11 @@ type CountIndicatorProps = {
   subscribeToChanges: (onChange: (delta: number) => void) => () => void
 }
 
-
 function CountIndicator({ count, subscribeToChanges }: CountIndicatorProps) {
   const [floats, setFloats] = useState<Float[]>([])
   const [popKey, setPopKey] = useState(0)
   const nextFloatId = useRef(0)
 
-  
   const handleChange = useEffectEvent((delta: number) => {
     const float: Float = { id: nextFloatId.current++, delta }
     setFloats((current) => [...current, float])

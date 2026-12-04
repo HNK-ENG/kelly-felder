@@ -9,7 +9,6 @@ import {
 } from '../utils/favorites'
 
 export function useFavoriteIds(): string[] {
-  
   const [token] = useState(readAuthToken)
 
   const [guestIds, setGuestIds] = useState(readGuestFavorites)

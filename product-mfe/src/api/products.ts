@@ -20,7 +20,7 @@ export type ProductListDto = {
   id: string
   name: string
   imageUrl: string
-  price: string 
+  price: string
 }
 
 type ProductListPageDto = {
@@ -57,7 +57,7 @@ type ProductScope = {
 
 type ProductListParams = ProductScope & {
   page: number // 1-based
-  priceRange?: PriceRange | null 
+  priceRange?: PriceRange | null
   sort?: ProductSort
 }
 
@@ -111,7 +111,6 @@ export async function fetchProduct(
   return toProduct(data)
 }
 
-
 export async function fetchProductsByIds(
   ids: string[],
   signal?: AbortSignal,
@@ -150,7 +149,6 @@ export async function fetchProducts(
     totalProducts: data.totalProducts,
   }
 }
-
 
 export async function fetchPriceBounds(
   scope: ProductScope,

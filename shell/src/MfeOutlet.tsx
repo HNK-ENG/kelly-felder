@@ -3,11 +3,9 @@ import { matchPath, useLocation } from 'react-router'
 import { CART, PRODUCT, shellRoutes, USER, type Mount } from './shellRoutes'
 import MfeSkeleton from './MfeSkeleton'
 
-
 const ProductApp = lazy(() => import('productMfe/App'))
 const CartApp = lazy(() => import('cartMfe/App'))
 const UserApp = lazy(() => import('userMfe/App'))
-
 
 function RemoteApp(mount: Mount) {
   switch (mount.mfe) {

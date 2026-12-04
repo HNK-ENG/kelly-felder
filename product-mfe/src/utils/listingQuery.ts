@@ -8,10 +8,10 @@ import {
 import { isDefaultSort, isSameSort, parseProductSort } from './productSort'
 
 export type ListingQuery = {
-  page: number 
-  search: string 
-  priceRange: PriceRange | null 
-  sort: ProductSort 
+  page: number
+  search: string
+  priceRange: PriceRange | null
+  sort: ProductSort
 }
 
 const PARAMS = {
@@ -21,7 +21,6 @@ const PARAMS = {
   sortBy: 'sortBy',
   sortOrder: 'sortOrder',
 } as const
-
 
 export function parseListingQuery(params: URLSearchParams): ListingQuery {
   const page = Number(params.get(PARAMS.page))
@@ -49,7 +48,6 @@ export function hasActiveFilters(query: ListingQuery): boolean {
     !isSameSort(query.sort, FILTER_DEFAULTS.sort)
   )
 }
-
 
 export function updateListingQuery(
   params: URLSearchParams,

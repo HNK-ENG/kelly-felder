@@ -47,7 +47,6 @@ export const shellRoutes: ShellRoute[] = [
 
   { path: `${USER_MFE_PATH}/*`, mount: [{ mfe: USER }] },
 
-
   /* horizontal splitting */
   {
     path: `${CART_MFE_PATH}/cart`,

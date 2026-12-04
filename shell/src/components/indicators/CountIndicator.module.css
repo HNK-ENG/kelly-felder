@@ -23,7 +23,6 @@
   }
 }
 
-
 @media (prefers-reduced-motion: reduce) {
   .floatUp {
     animation-name: fade-out;

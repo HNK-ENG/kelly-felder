@@ -33,7 +33,6 @@ export async function fetchMainCategory(
   return { id: data.id, name: data.name }
 }
 
-
 export async function fetchSubcategories(
   mainCategoryId: string,
   signal?: AbortSignal,

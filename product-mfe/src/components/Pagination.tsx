@@ -9,7 +9,6 @@ type PaginationProps = {
 
 type PageItem = number | 'ellipsis'
 
-
 function getPageItems(currentPage: number, totalPages: number): PageItem[] {
   if (totalPages <= 7) {
     return Array.from({ length: totalPages }, (_, index) => index + 1)

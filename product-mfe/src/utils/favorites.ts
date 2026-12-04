@@ -62,7 +62,7 @@ export function subscribeToGuestFavorites(onChange: () => void): () => void {
 
 type AccountFavorites = {
   token: string
-  ids: string[] | null 
+  ids: string[] | null
   loading: boolean
 }
 
@@ -78,7 +78,6 @@ function setAccountIds(token: string, ids: string[]) {
   account = { ...account, ids: ids.filter(isProductId) }
   notifyAccountListeners()
 }
-
 
 export function loadAccountFavorites(token: string): void {
   if (account?.token === token && (account.ids || account.loading)) return
@@ -105,7 +104,6 @@ export function loadAccountFavorites(token: string): void {
   )
 }
 
-
 export function accountFavoritesSnapshot(token: string): string {
   return account?.token === token ? (account.ids ?? []).join(',') : ''
 }
@@ -114,7 +112,6 @@ export function subscribeToAccountFavorites(onChange: () => void): () => void {
   accountListeners.add(onChange)
   return () => accountListeners.delete(onChange)
 }
-
 
 export function replaceAccountFavorites(token: string, ids: string[]): void {
   if (account?.token !== token) {
@@ -136,7 +133,6 @@ function setAccountFavoriteLocally(
   const others = account.ids.filter((id) => id !== productId)
   setAccountIds(token, isFavorite ? [...others, productId] : others)
 }
-
 
 export async function setFavorite(
   productId: string,
@@ -165,7 +161,6 @@ export async function setFavorite(
   const nowFavorite = setGuestFavorite(productId, isFavorite)
   dispatchFavoritesChanged({ productId, isFavorite: nowFavorite })
 }
-
 
 export function dispatchFavoritesChanged(detail: FavoritesChangedDetail) {
   window.dispatchEvent(

@@ -53,12 +53,12 @@ type AccountFavoritesProps = {
 }
 
 function AccountFavorites({ token, onSessionExpired }: AccountFavoritesProps) {
-   const favoriteIds = useFavoriteIds()
+  const favoriteIds = useFavoriteIds()
 
   const fetchFavorites = useCallback(
     async (signal: AbortSignal) => {
       const products = await fetchAccountFavorites(token, signal)
-        replaceAccountFavorites(
+      replaceAccountFavorites(
         token,
         products.map(({ id }) => id),
       )
@@ -69,7 +69,7 @@ function AccountFavorites({ token, onSessionExpired }: AccountFavoritesProps) {
   const result = useFetch(fetchFavorites)
 
   const expired =
-  result.status === 'error' && isSessionExpiredError(result.error)
+    result.status === 'error' && isSessionExpiredError(result.error)
 
   useEffect(() => {
     if (expired) onSessionExpired()

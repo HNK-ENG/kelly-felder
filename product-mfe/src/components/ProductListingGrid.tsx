@@ -5,10 +5,9 @@ const DEFAULT_SKELETON_COUNT = 8
 
 type ProductListingGridProps = {
   products: ProductSummary[]
-  loading: boolean 
+  loading: boolean
   skeletonCount?: number
 }
-
 
 export default function ProductListingGrid({
   products,

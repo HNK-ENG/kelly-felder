@@ -9,10 +9,9 @@ type PriceRangeSliderProps = {
   bounds: PriceRange
   value: PriceRange
   step?: number
-  onChange: (value: PriceRange) => void 
-  onCommit: () => void 
+  onChange: (value: PriceRange) => void
+  onCommit: () => void
 }
-
 
 const inputClass = [
   'pointer-events-none absolute inset-0 h-full w-full appearance-none bg-transparent focus-visible:outline-none',
@@ -29,7 +28,6 @@ export default function PriceRangeSlider({
   onChange,
   onCommit,
 }: PriceRangeSliderProps) {
-
   const [activeThumb, setActiveThumb] = useState<Thumb>('max')
 
   const move = (thumb: Thumb, next: number) => {

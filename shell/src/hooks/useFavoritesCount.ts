@@ -8,9 +8,8 @@ import {
   subscribeToGuestFavorites,
 } from '../utils/favorites'
 
-
 export function useFavoritesCount(): number {
-  useLocation() 
+  useLocation()
 
   const token = useSyncExternalStore(subscribeToNothing, readAuthToken)
 

@@ -1,7 +1,6 @@
 import { CART_CHANGED_EVENT, GUEST_CART_STORAGE_KEY } from '../constants/cart'
 import type { CartChangedDetail } from '../types/cart'
 
-
 function isQuantity(value: unknown): value is number {
   return Number.isInteger(value) && (value as number) >= 1
 }
@@ -23,7 +22,6 @@ export function readGuestCartCount(): number {
     return 0
   }
 }
-
 
 export function subscribeToCartChanged(
   onChange: (detail: CartChangedDetail) => void,

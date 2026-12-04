@@ -4,7 +4,6 @@ import {
 } from '../constants/favorites'
 import type { FavoritesChangedDetail } from '../types/favorites'
 
-
 export function readGuestFavorites(): string[] {
   try {
     const stored: unknown = JSON.parse(
@@ -21,7 +20,6 @@ export function readGuestFavorites(): string[] {
 export function readGuestFavoritesCount(): number {
   return readGuestFavorites().length
 }
-
 
 export function subscribeToFavoritesChanged(
   onChange: (detail: FavoritesChangedDetail) => void,

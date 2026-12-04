@@ -5,10 +5,9 @@ import ArticleCarousel from './ArticleCarousel'
 type RelatedArticlesProps = {
   title: string
   basedOn: TopSellingBasis
-  categoryIds: string[] 
+  categoryIds: string[]
   excludedProductIds: string[]
 }
-
 
 export default function RelatedArticles({
   title,

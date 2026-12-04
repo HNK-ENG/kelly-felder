@@ -7,7 +7,7 @@ import { formatPrice } from '../utils/formatPrice'
 type CartItemProps = {
   product: Product
   quantity: number
-  onQuantityChange: (quantity: number) => void 
+  onQuantityChange: (quantity: number) => void
 }
 
 export default function CartItem({
@@ -22,7 +22,7 @@ export default function CartItem({
     <li className="border-border flex gap-4 border-b py-6 sm:gap-6">
       <Link
         to={detailPath}
-        tabIndex={-1} 
+        tabIndex={-1}
         className="bg-background-alt border-border aspect-3/4 w-28 shrink-0 overflow-hidden border sm:w-36"
       >
         <img
@@ -83,7 +83,7 @@ export default function CartItem({
 type QuantityStepperProps = {
   productName: string
   quantity: number
-  max: number 
+  max: number
   onChange: (quantity: number) => void
 }
 

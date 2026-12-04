@@ -1,6 +1,5 @@
 import type { ProductFilter } from '../api/products'
 
-
 export function getProductFilter(
   categoryId?: string,
   subcategoryId?: string,

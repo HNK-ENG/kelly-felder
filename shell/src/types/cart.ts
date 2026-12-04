@@ -1,7 +1,7 @@
 export type CartChangedDetail = {
   productId: string
-  quantity: number 
-  quantityChange: number 
+  quantity: number
+  quantityChange: number
 }
 
 declare global {
