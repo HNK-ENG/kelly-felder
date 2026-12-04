@@ -1,7 +1,6 @@
 import { ApiError, apiGet, apiPost } from './client'
 import type { AuthSession, LoginLinkResult, Registration } from '../types/auth'
 
-
 export async function requestLoginLink(
   email: string,
   returnTo: string,
@@ -27,7 +26,6 @@ export async function requestLoginLink(
   }
 }
 
-
 export async function register(
   registration: Registration,
   returnTo: string,
@@ -45,7 +43,6 @@ export async function register(
     country: registration.country,
   })
 }
-
 
 export async function verifyLoginToken(token: string): Promise<AuthSession> {
   return apiGet<AuthSession>(

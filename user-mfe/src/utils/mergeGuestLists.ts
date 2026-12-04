@@ -9,7 +9,6 @@ import {
   removeGuestList,
 } from './guestLists'
 
-
 export async function mergeGuestLists(authToken: string): Promise<void> {
   const favorites = readGuestFavorites()
   const cart = readGuestCart()

@@ -2,14 +2,12 @@ import { apiGet } from './client'
 import type { StoredAuthSession } from '../types/auth'
 import type { Order, OrderProduct, OrderStatus } from '../types/orders'
 
-
 type OrderDto = {
   orderId: string
   status: OrderStatus
   createdDate: string
   products: (Omit<OrderProduct, 'price'> & { price: string })[]
 }
-
 
 export async function fetchUserOrders(
   { token, userId }: StoredAuthSession,
@@ -27,7 +25,6 @@ export async function fetchUserOrders(
     })),
   }))
 }
-
 
 export function orderTotal(order: Order): number {
   return order.products.reduce(

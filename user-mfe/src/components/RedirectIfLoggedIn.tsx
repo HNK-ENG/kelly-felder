@@ -6,7 +6,6 @@ type RedirectIfLoggedInProps = {
   children: ReactNode // the page for users who aren't logged in
 }
 
-
 export default function RedirectIfLoggedIn({
   children,
 }: RedirectIfLoggedInProps) {

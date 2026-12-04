@@ -11,10 +11,9 @@ import type { UserDetails } from '../types/user'
 import { clearAuthSession, readAuthSession } from '../utils/authCookie'
 import { formatDate, formatPrice } from '../utils/format'
 
-
 export default function UserPage() {
   const [session] = useState(readAuthSession)
-  console.log("SESSION: ",session)
+  console.log('SESSION: ', session)
 
   if (!session) return <Navigate to={LOGIN_ROUTE} replace />
   return <Account session={session} />
@@ -144,7 +143,6 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
     </section>
   )
 }
-
 
 function Detail({ label, value }: { label: string; value: string }) {
   return (

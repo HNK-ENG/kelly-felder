@@ -8,7 +8,6 @@ export type Registration = {
   country: string
 }
 
-
 export type LoginLinkResult =
   | { status: 'sent' } // 200
   | { status: 'user-not-found' } // 404
@@ -21,6 +20,5 @@ export type AuthSession = {
   userId: string
   email: string
 }
-
 
 export type StoredAuthSession = Pick<AuthSession, 'token' | 'userId'>

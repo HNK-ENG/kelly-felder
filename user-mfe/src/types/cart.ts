@@ -1,5 +1,4 @@
-
 export type CartEntry = {
   productId: string
-  quantity: number 
+  quantity: number
 }

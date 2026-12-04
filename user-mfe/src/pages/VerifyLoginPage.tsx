@@ -8,7 +8,6 @@ import type { AuthSession } from '../types/auth'
 import { saveAuthSession } from '../utils/authCookie'
 import { mergeGuestLists } from '../utils/mergeGuestLists'
 
-
 const verifications = new Map<string, Promise<AuthSession>>()
 
 function verifyOnce(token: string): Promise<AuthSession> {
@@ -19,7 +18,6 @@ function verifyOnce(token: string): Promise<AuthSession> {
   }
   return verification
 }
-
 
 const mergesByAuthToken = new Map<string, Promise<void>>()
 
@@ -32,7 +30,6 @@ function mergeGuestListsOnce(authToken: string): Promise<void> {
   return merge
 }
 
-
 function safeReturnPath(returnTo: string | null): string {
   if (!returnTo) return '/'
   try {
@@ -43,7 +40,6 @@ function safeReturnPath(returnTo: string | null): string {
     return '/'
   }
 }
-
 
 export default function VerifyLoginPage() {
   const [searchParams] = useSearchParams()

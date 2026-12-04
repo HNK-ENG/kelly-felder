@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 type SubmitButtonProps = {
-  pending: boolean 
+  pending: boolean
   children: ReactNode
 }
 

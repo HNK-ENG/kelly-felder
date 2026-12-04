@@ -45,4 +45,3 @@ export function removeGuestList(key: string): void {
     // Nothing to do: the list stays on this device.
   }
 }
-

@@ -2,7 +2,7 @@ import { useId, type InputHTMLAttributes } from 'react'
 
 type TextFieldProps = {
   label: string
-  error?: string 
+  error?: string
 } & Omit<InputHTMLAttributes<HTMLInputElement>, 'id'>
 
 export default function TextField({ label, error, ...input }: TextFieldProps) {

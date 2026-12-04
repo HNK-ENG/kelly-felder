@@ -20,7 +20,7 @@ export class ApiError extends Error {
 
 type RequestOptions = {
   signal?: AbortSignal
-  authToken?: string 
+  authToken?: string
 }
 
 async function request<T>(

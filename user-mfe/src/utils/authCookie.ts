@@ -23,7 +23,6 @@ export function readAuthToken(): string | null {
   return readCookie(AUTH_TOKEN_COOKIE) || null
 }
 
-
 export function readAuthSession(): StoredAuthSession | null {
   const token = readCookie(AUTH_TOKEN_COOKIE)
   const userId = readCookie(AUTH_USER_ID_COOKIE)
