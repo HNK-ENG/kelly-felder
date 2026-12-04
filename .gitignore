@@ -11,6 +11,3 @@ dist-ssr
 test-results
 playwright-report
 e2e/logs
-
-
-.github
