@@ -42,7 +42,7 @@ strip_slashes() {
 env_e2e() {
   local app="$1" key="$2" file="$ROOT/$1/.env.e2e" value
   [[ -f "$file" ]] || fail "Missing $app/.env.e2e."
-  value="$(sed -n "s/^[[:space:]]*$key[[:space:]]*=[[:space:]]*//p" "$file" | tail -n 1 | tr -d '\r')"
+  value="$(sed -n "s/^[[:space:]]*${key}[[:space:]]*=[[:space:]]*//p" "$file" | tail -n 1 | tr -d '\r')"
   value="${value%"${value##*[![:space:]]}"}"
   value="${value#\"}" && value="${value%\"}"
   [[ -n "$value" ]] || fail "$key is not set in $app/.env.e2e."
@@ -56,8 +56,11 @@ url_port() {
   printf '%s' "${BASH_REMATCH[1]}"
 }
 
+# Vite listens on "localhost", which can be IPv4 (127.0.0.1) or IPv6 (::1)
+# depending on the machine (GitHub's runners often use ::1), so try both.
 port_in_use() {
-  (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null
+  (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null ||
+    (exec 3<>"/dev/tcp/::1/$1") 2>/dev/null
 }
 
 # --- Read the settings from .env.e2e --------------------------------------
@@ -130,12 +133,20 @@ for app in "${APPS[@]}"; do
     >"$E2E_DIR/logs/$app.log" 2>&1 &
   PREVIEW_PIDS+=("$!")
 done
-for port in "${FRONTEND_PORTS[@]}"; do
+# FRONTEND_PORTS and SERVED_APPS list the same apps in the same order.
+SERVED_APPS=(shell "${REMOTES[@]}")
+for i in "${!FRONTEND_PORTS[@]}"; do
+  port="${FRONTEND_PORTS[$i]}"
+  app="${SERVED_APPS[$i]}"
   for _ in $(seq 1 60); do
     port_in_use "$port" && break
     sleep 0.5
   done
-  port_in_use "$port" || fail "App on port $port didn't start."
+  if ! port_in_use "$port"; then
+    echo "$app on port $port didn't start. Its log (e2e/logs/$app.log):" >&2
+    cat "$E2E_DIR/logs/$app.log" >&2 || true
+    exit 1
+  fi
 done
 
 cd "$E2E_DIR"
