@@ -43,9 +43,6 @@ npm run dev:product   # or dev:cart, dev:user, dev:shell
 `typecheck:all` and `lint:all` run across all four apps. Each app also has its
 own `dev`, `build`, `preview`, `typecheck`, `lint` and `format` scripts.
 
-Note: `product-mfe` depends on `@hnk-eng/design-tokens` from the GitHub Package
-Registry (see its `.npmrc`), so installing it needs access to that registry.
-
 ## How the integration works
 
 ### The shell owns the only router
