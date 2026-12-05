@@ -1,20 +1,111 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useState, type ComponentType } from 'react'
 import { matchPath, useLocation } from 'react-router'
-import { CART, PRODUCT, shellRoutes, USER, type Mount } from './shellRoutes'
+import {
+  CART,
+  PRODUCT,
+  PRODUCT_PAGES,
+  shellRoutes,
+  USER,
+  USER_PAGES,
+  type MfeName,
+  type Mount,
+} from './shellRoutes'
 import MfeSkeleton from './MfeSkeleton'
+import MfeErrorBoundary from './MfeErrorBoundary'
+import { RemoteLoadError } from './remoteLoadError'
+import { resetRemote } from './resetRemote'
 
-const ProductApp = lazy(() => import('productMfe/App'))
-const CartApp = lazy(() => import('cartMfe/App'))
-const UserApp = lazy(() => import('userMfe/App'))
+type RemoteModule<P> = { default: ComponentType<P> }
+
+const loadProduct = () => import('productMfe/App')
+const loadCart = () => import('cartMfe/App')
+const loadUser = () => import('userMfe/App')
+
+// React.lazy keeps a failed import forever, so each attempt needs a new one.
+function lazyRemote<P>(mfe: MfeName, load: () => Promise<RemoteModule<P>>) {
+  return lazy(() =>
+    load().catch((cause: unknown) => {
+      throw new RemoteLoadError(mfe, cause)
+    }),
+  )
+}
+
+type RemoteProps<P> = {
+  mfe: MfeName
+  label: string
+  load: () => Promise<RemoteModule<P>>
+  props: P
+}
+
+function Remote<P extends object>({ mfe, label, load, props }: RemoteProps<P>) {
+  const { pathname } = useLocation()
+  const [remote, setRemote] = useState(() => ({
+    attempt: 0,
+    App: lazyRemote(mfe, load),
+  }))
+
+  const retry = (error: unknown) => {
+    if (error instanceof RemoteLoadError) resetRemote(mfe)
+    setRemote(({ attempt }) => ({
+      attempt: attempt + 1,
+      App: lazyRemote(mfe, load),
+    }))
+  }
+
+  return (
+    <MfeErrorBoundary
+      key={remote.attempt}
+      mfe={mfe}
+      label={label}
+      resetKey={pathname}
+      onRetry={retry}
+    >
+      <Suspense fallback={<MfeSkeleton name={mfe} />}>
+        <remote.App {...props} />
+      </Suspense>
+    </MfeErrorBoundary>
+  )
+}
 
 function RemoteApp(mount: Mount) {
   switch (mount.mfe) {
     case PRODUCT:
-      return <ProductApp page={mount.page} />
+      return (
+        <Remote
+          mfe={PRODUCT}
+          label={
+            mount.page === PRODUCT_PAGES.RECOMMENDATION
+              ? 'the recommendations'
+              : 'the products'
+          }
+          load={loadProduct}
+          props={{ page: mount.page }}
+        />
+      )
     case CART:
-      return <CartApp />
+      return (
+        <Remote
+          mfe={CART}
+          label="your shopping bag"
+          load={loadCart}
+          props={{}}
+        />
+      )
     case USER:
-      return <UserApp page={mount.page} />
+      return (
+        <Remote
+          mfe={USER}
+          label={
+            mount.page === USER_PAGES.LOGIN
+              ? 'the sign-in form'
+              : mount.page === USER_PAGES.REGISTER
+                ? 'the registration form'
+                : 'your account'
+          }
+          load={loadUser}
+          props={{ page: mount.page }}
+        />
+      )
   }
 }
 
@@ -26,9 +117,7 @@ export default function MfeOutlet() {
 
   return matched.mount.map((mount) => (
     <section key={mount.mfe} data-mfe={mount.mfe}>
-      <Suspense fallback={<MfeSkeleton name={mount.mfe} />}>
-        {RemoteApp(mount)}
-      </Suspense>
+      {RemoteApp(mount)}
     </section>
   ))
 }

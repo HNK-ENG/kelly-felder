@@ -83,6 +83,7 @@ for i in "${!REMOTES[@]}"; do
   [[ "$expected" == "$origin" ]] ||
     fail "shell/.env.e2e has $key=$expected, but $app/.env.e2e serves it at $origin."
   FRONTEND_PORTS+=("$(url_port "$origin")")
+  export "E2E_$key=$origin"
 done
 
 export E2E_API_URL
