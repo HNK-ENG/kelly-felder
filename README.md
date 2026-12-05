@@ -115,6 +115,25 @@ each remote entry by URL. With `dts: false` the host does not fetch generated
 types from the remotes, so `shell/src/types/remotes.d.ts` declares the remote
 module shapes instead.
 
+### Styles
+
+The shell loads the page-wide CSS once for every MFE: Tailwind's reset, the
+fonts, and the design tokens as CSS variables on `:root`. Each remote has two
+CSS files:
+
+- `src/remote.css`, imported by the exposed `App.tsx`: only the remote's utility
+  classes. The tokens are imported with `theme(reference)`, so the utilities
+  read the shell's variables, with the token's value as a fallback.
+- `src/index.css`, imported by `main.tsx` only: the reset, fonts and tokens, for
+  running the remote on its own.
+
+The tokens come from `@hnk-eng/design-tokens`
+([HNK-ENG/kf-design-tokens](https://github.com/HNK-ENG/kf-design-tokens)),
+installed straight from its public GitHub repository, pinned to a commit. npm 12
+blocks git dependencies by default, so each app's `.npmrc` sets
+`allow-git=root`. To change a token, change it in that repository, then update
+the commit in all four `package.json` files and run `npm install`.
+
 ## Trade-offs
 
 - The layout config lives in the shell. Adding a route, or changing the order

@@ -8,7 +8,7 @@ import {
 import CartPage from './pages/CartPage'
 import CheckoutLoginPage from './pages/CheckoutLoginPage'
 import CheckoutSuccessPage from './pages/CheckoutSuccessPage'
-import './index.css'
+import './remote.css'
 
 function App() {
   return (

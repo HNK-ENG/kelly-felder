@@ -24,6 +24,7 @@
   "devDependencies": {
     "@babel/core": "^7.29.7",
     "@eslint/js": "^10.0.1",
+    "@hnk-eng/design-tokens": "github:HNK-ENG/kf-design-tokens#75e58655a5ce7840eead6c7f34eba2ab2f9c37d7",
     "@module-federation/vite": "^1.23.11",
     "@rolldown/plugin-babel": "^0.2.3",
     "@tailwindcss/vite": "^4.3.3",

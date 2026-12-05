@@ -10,7 +10,7 @@ import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import UserPage from './pages/UserPage'
 import VerifyLoginPage from './pages/VerifyLoginPage'
-import './index.css'
+import './remote.css'
 import { sharedPages, type SharedPageName } from './manifest'
 
 type AppProps = {

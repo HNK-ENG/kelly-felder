@@ -1,6 +1,6 @@
 import { Routes, Route } from 'react-router'
 import ProductDetail from './pages/ProductDetail'
-import './index.css'
+import './remote.css'
 import LandingPage from './pages/LandingPage'
 import ProductsPage from './pages/ProductsPage'
 import FavoritesPage from './pages/FavoritesPage'
