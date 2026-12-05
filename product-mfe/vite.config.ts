@@ -24,6 +24,8 @@ export default defineConfig(({ mode }) => {
   const port = Number(required(env, 'MFE_PORT'))
 
   return {
+    // Relative base: imported assets resolve against this remote's own chunk, not the shell's origin, when loaded via federation.
+    base: './',
     plugins: [
       react(),
       tailwindcss(),
